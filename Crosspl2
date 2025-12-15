@@ -1,0 +1,65 @@
+void main() {
+  List<MusicalInstrument> orc = [
+    Drums("drums"),
+    Stringed("guitar"),
+    Woodwind("saxophone"),
+  ];
+
+  print("orchestra:");
+  for (var instrument in orc) {
+    print("- ${instrument.getName()}");
+  }
+
+  print("\norchestra plays:");
+  for (var instrument in orc) {
+    instrument.play();
+  }
+}
+
+
+abstract class MusicalInstrument {
+  void play();
+  String getName();
+}
+
+class Drums implements MusicalInstrument {
+  String name;
+
+  Drums(this.name);
+
+  @override
+  void play() {
+    print("$name");
+  }
+
+  @override
+  String getName() => name;
+}
+
+class Stringed implements MusicalInstrument {
+  String name;
+
+  Stringed(this.name);
+
+  @override
+  void play() {
+    print("$name");
+  }
+
+  @override
+  String getName() => name;
+}
+
+class Woodwind implements MusicalInstrument {
+  String name;
+
+  Woodwind(this.name);
+
+  @override
+  void play() {
+    print("$name");
+  }
+
+  @override
+  String getName() => name;
+}
